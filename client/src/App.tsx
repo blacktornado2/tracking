@@ -1,6 +1,9 @@
 import { Routes, Route } from 'react-router-dom';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { CustomerSummaryPage } from './pages/CustomerSummaryPage';
+import { CustomersPage } from './pages/CustomersPage';
+import { TransactionsPage } from './pages/TransactionsPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Sidebar } from './components/Sidebar';
 
@@ -26,6 +29,9 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/" element={<Protected><DashboardPage /></Protected>} />
+      <Route path="/customers/summary" element={<Protected><CustomerSummaryPage /></Protected>} />
+      <Route path="/customers" element={<Protected><CustomersPage /></Protected>} />
+      <Route path="/transactions" element={<Protected><TransactionsPage /></Protected>} />
     </Routes>
   );
 }
