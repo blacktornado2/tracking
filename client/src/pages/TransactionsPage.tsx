@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Pencil, Trash2, Plus, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import {
   useTransactions,
   useCreateTransaction,
@@ -61,8 +62,9 @@ export function TransactionsPage() {
         <h1 className="text-2xl font-bold text-gray-800">Transactions</h1>
         <button
           onClick={() => setCreateOpen(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          className="flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
         >
+          <Plus size={16} />
           Add Transaction
         </button>
       </div>
@@ -138,23 +140,43 @@ export function TransactionsPage() {
                 <tr key={t.id} className="border-t border-gray-200">
                   <td className="p-3">{t.customer.name}</td>
                   <td className="p-3">
-                    <span className={`font-medium ${t.type === 'DR' ? 'text-red-600' : 'text-green-600'}`}>
-                      {t.type}
-                    </span>
+                    {t.type === 'DR' ? (
+                      <span title="Withdrawal (DR)" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                        <ArrowUpRight size={12} strokeWidth={2.5} />
+                        DR
+                      </span>
+                    ) : (
+                      <span title="Credit (CR)" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                        <ArrowDownLeft size={12} strokeWidth={2.5} />
+                        CR
+                      </span>
+                    )}
                   </td>
-                  <td className="p-3 text-right">{Number(t.amount).toFixed(2)}</td>
+                  <td className={`p-3 text-right font-medium ${t.type === 'DR' ? 'text-red-600' : 'text-green-600'}`}>
+                    {Number(t.amount).toFixed(2)}
+                  </td>
                   <td className="p-3">{new Date(t.date).toLocaleDateString()}</td>
                   <td className="p-3">{t.paymentMode}</td>
                   <td className="p-3">{t.deviceId}</td>
                   <td className="p-3">{t.vehicleId}</td>
                   <td className="p-3">{t.description ?? ''}</td>
-                  <td className="p-3 text-right space-x-2">
-                    <button onClick={() => setEditing(t)} className="text-blue-600 hover:underline">
-                      Edit
-                    </button>
-                    <button onClick={() => handleDelete(t)} className="text-red-600 hover:underline">
-                      Delete
-                    </button>
+                  <td className="p-3 text-right">
+                    <div className="flex justify-end gap-1">
+                      <button
+                        onClick={() => setEditing(t)}
+                        title="Edit"
+                        className="p-1.5 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                      >
+                        <Pencil size={15} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(t)}
+                        title="Delete"
+                        className="p-1.5 rounded text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

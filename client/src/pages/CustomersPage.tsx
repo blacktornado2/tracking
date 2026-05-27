@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Pencil, Trash2, Plus } from 'lucide-react';
 import {
   useCustomers,
   useCreateCustomer,
@@ -44,8 +45,9 @@ export function CustomersPage() {
         <h1 className="text-2xl font-bold text-gray-800">Customers</h1>
         <button
           onClick={() => setCreateOpen(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          className="flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
         >
+          <Plus size={16} />
           Add Customer
         </button>
       </div>
@@ -66,13 +68,23 @@ export function CustomersPage() {
                 <td className="p-3">{c.name}</td>
                 <td className="p-3">{c.phone}</td>
                 <td className="p-3">{new Date(c.createdAt).toLocaleDateString()}</td>
-                <td className="p-3 text-right space-x-2">
-                  <button onClick={() => setEditing(c)} className="text-blue-600 hover:underline">
-                    Edit
-                  </button>
-                  <button onClick={() => handleDelete(c)} className="text-red-600 hover:underline">
-                    Delete
-                  </button>
+                <td className="p-3 text-right">
+                  <div className="flex justify-end gap-1">
+                    <button
+                      onClick={() => setEditing(c)}
+                      title="Edit"
+                      className="p-1.5 rounded text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                    >
+                      <Pencil size={15} />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(c)}
+                      title="Delete"
+                      className="p-1.5 rounded text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

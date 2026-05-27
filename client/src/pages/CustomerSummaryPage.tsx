@@ -33,9 +33,11 @@ export function CustomerSummaryPage() {
                   </Link>
                 </td>
                 <td className="p-3">{c.phone}</td>
-                <td className="p-3 text-right">{c.totalDR.toFixed(2)}</td>
-                <td className="p-3 text-right">{c.totalCR.toFixed(2)}</td>
-                <td className="p-3 text-right">{c.balance.toFixed(2)}</td>
+                <td className="p-3 text-right font-medium text-red-600">{c.totalDR.toFixed(2)}</td>
+                <td className="p-3 text-right font-medium text-green-600">{c.totalCR.toFixed(2)}</td>
+                <td className={`p-3 text-right font-semibold ${c.balance >= 0 ? 'text-red-600' : 'text-green-600'}`}>
+                  {c.balance.toFixed(2)}
+                </td>
               </tr>
             ))}
             {data!.length === 0 && (
